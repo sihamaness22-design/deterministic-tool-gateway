@@ -1,0 +1,21 @@
+# Example gateway policy and allowlist reference (offline-safe).
+gateway:
+  environment: development
+  default_timeout_seconds: 5.0
+  default_max_retries: 2
+  idempotency_ttl_seconds: 3600
+
+tools:
+  lookup_order_status:
+    allowed_callers:
+      - support-agent
+      - ops-agent
+    max_retries: 1
+    timeout_seconds: 2.0
+
+  calculate_restock_qty:
+    allowed_callers:
+      - inventory-agent
+      - ops-agent
+    max_retries: 0
+    timeout_seconds: 2.0
